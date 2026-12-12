@@ -21,7 +21,7 @@ const path = require('path');
     return browser.close();
   }
   const [audio, out] = process.argv.slice(2);
-  const FPS = 30, DUR = 30;
+  const FPS = 30, DUR = 45;
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
     '-i', audio, '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p',
     '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
